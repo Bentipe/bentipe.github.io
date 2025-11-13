@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="post-title">Post - Miguel Nicolas Rodriguez</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .nav-link {
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        /* Markdown Styles */
+        .markdown-content {
+            line-height: 1.8;
+        }
+
+        .markdown-content h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+            color: #1a202c;
+        }
+
+        .markdown-content h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+            color: #2d3748;
+        }
+
+        .markdown-content h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-top: 1.5rem;
+            margin-bottom: 0.75rem;
+            color: #2d3748;
+        }
+
+        .markdown-content p {
+            margin-bottom: 1rem;
+            color: #4a5568;
+        }
+
+        .markdown-content ul, .markdown-content ol {
+            margin-bottom: 1rem;
+            padding-left: 2rem;
+            color: #4a5568;
+        }
+
+        .markdown-content li {
+            margin-bottom: 0.5rem;
+        }
+
+        .markdown-content pre {
+            background: #1a202c;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            overflow-x: auto;
+            margin-bottom: 1rem;
+        }
+
+        .markdown-content code {
+            background: #edf2f7;
+            padding: 0.2rem 0.4rem;
+            border-radius: 0.25rem;
+            font-size: 0.875rem;
+            color: #d53f8c;
+        }
+
+        .markdown-content pre code {
+            background: transparent;
+            padding: 0;
+            color: #e2e8f0;
+        }
+
+        .markdown-content blockquote {
+            border-left: 4px solid #667eea;
+            padding-left: 1rem;
+            margin: 1rem 0;
+            color: #718096;
+            font-style: italic;
+        }
+
+        .markdown-content a {
+            color: #667eea;
+            text-decoration: underline;
+        }
+
+        .markdown-content a:hover {
+            color: #764ba2;
+        }
+
+        .markdown-content img {
+            max-width: 100%;
+            border-radius: 0.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .markdown-content table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+        }
+
+        .markdown-content th, .markdown-content td {
+            border: 1px solid #e2e8f0;
+            padding: 0.75rem;
+            text-align: left;
+        }
+
+        .markdown-content th {
+            background: #f7fafc;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-md">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <a href="/" class="text-2xl font-bold gradient-text">MNR</a>
+                <div class="hidden md:flex space-x-8">
+                    <a href="index.html#home" class="nav-link text-gray-700 hover:text-purple-600">Inicio</a>
+                    <a href="index.html#about" class="nav-link text-gray-700 hover:text-purple-600">Sobre mí</a>
+                    <a href="cv.html" class="nav-link text-gray-700 hover:text-purple-600">CV</a>
+                    <a href="blog.html" class="nav-link text-gray-700 hover:text-purple-600">Blog</a>
+                    <a href="index.html#contact" class="nav-link text-gray-700 hover:text-purple-600">Contacto</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Post Content -->
+    <article class="py-16 px-6">
+        <div class="container mx-auto max-w-4xl">
+            <a href="blog.html" class="inline-flex items-center text-purple-600 hover:text-purple-800 mb-8">
+                <i class="fas fa-arrow-left mr-2"></i> Volver al blog
+            </a>
+
+            <div class="bg-white rounded-2xl shadow-xl p-8 md:p-12">
+                <!-- Post Header -->
+                <div id="post-header" class="mb-8 pb-8 border-b border-gray-200">
+                    <h1 id="post-title-main" class="text-4xl md:text-5xl font-bold text-gray-900 mb-4"></h1>
+                    <div class="flex flex-wrap items-center gap-4 text-gray-600">
+                        <span id="post-date">
+                            <i class="far fa-calendar mr-2"></i>
+                            <span></span>
+                        </span>
+                        <span id="post-read-time">
+                            <i class="far fa-clock mr-2"></i>
+                            <span></span> min lectura
+                        </span>
+                    </div>
+                    <div id="post-tags" class="mt-4 flex flex-wrap gap-2">
+                        <!-- Tags will be loaded here -->
+                    </div>
+                </div>
+
+                <!-- Post Body -->
+                <div id="post-content" class="markdown-content">
+                    <!-- Content will be loaded here -->
+                </div>
+            </div>
+
+            <!-- Navigation -->
+            <div class="mt-8 flex justify-between">
+                <a href="blog.html" class="gradient-bg text-white px-6 py-3 rounded-lg font-semibold hover:opacity-90 transition">
+                    <i class="fas fa-arrow-left mr-2"></i> Todos los posts
+                </a>
+            </div>
+        </div>
+    </article>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-8 px-6">
+        <div class="container mx-auto text-center">
+            <p class="text-gray-400">
+                © 2024 Miguel Nicolas Rodriguez. Todos los derechos reservados.
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Get post slug from URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const postSlug = urlParams.get('post');
+
+        if (!postSlug) {
+            window.location.href = 'blog.html';
+        }
+
+        // Load post content
+        async function loadPost() {
+            try {
+                const response = await fetch(`posts/${postSlug}.md`);
+                if (!response.ok) throw new Error('Post not found');
+
+                const markdown = await response.text();
+
+                // Parse frontmatter
+                const frontmatterRegex = /^---\n([\s\S]*?)\n---\n([\s\S]*)$/;
+                const match = markdown.match(frontmatterRegex);
+
+                if (!match) {
+                    document.getElementById('post-content').innerHTML = marked.parse(markdown);
+                    return;
+                }
+
+                const frontmatter = {};
+                const frontmatterText = match[1];
+                const content = match[2];
+
+                // Parse frontmatter
+                frontmatterText.split('\n').forEach(line => {
+                    const [key, ...valueParts] = line.split(':');
+                    if (key && valueParts.length) {
+                        let value = valueParts.join(':').trim();
+                        // Remove quotes
+                        value = value.replace(/^["']|["']$/g, '');
+                        // Parse arrays
+                        if (value.startsWith('[')) {
+                            value = JSON.parse(value);
+                        }
+                        frontmatter[key.trim()] = value;
+                    }
+                });
+
+                // Set title
+                document.getElementById('post-title').textContent = frontmatter.title || 'Post';
+                document.getElementById('post-title-main').textContent = frontmatter.title || 'Untitled';
+
+                // Set date
+                if (frontmatter.date) {
+                    document.querySelector('#post-date span').textContent = new Date(frontmatter.date).toLocaleDateString('es-ES', {
+                        year: 'numeric',
+                        month: 'long',
+                        day: 'numeric'
+                    });
+                }
+
+                // Calculate read time
+                const words = content.trim().split(/\s+/).length;
+                const readTime = Math.ceil(words / 200);
+                document.querySelector('#post-read-time span').textContent = readTime;
+
+                // Set tags
+                if (frontmatter.tags && Array.isArray(frontmatter.tags)) {
+                    const tagsContainer = document.getElementById('post-tags');
+                    frontmatter.tags.forEach(tag => {
+                        const tagEl = document.createElement('span');
+                        tagEl.className = 'bg-purple-100 text-purple-700 px-3 py-1 rounded-full text-sm font-semibold';
+                        tagEl.textContent = tag;
+                        tagsContainer.appendChild(tagEl);
+                    });
+                }
+
+                // Render markdown content
+                const contentHtml = marked.parse(content);
+                document.getElementById('post-content').innerHTML = contentHtml;
+
+                // Highlight code blocks
+                document.querySelectorAll('pre code').forEach((block) => {
+                    hljs.highlightElement(block);
+                });
+
+            } catch (error) {
+                console.error('Error loading post:', error);
+                document.getElementById('post-content').innerHTML = `
+                    <div class="text-center py-12">
+                        <div class="text-6xl text-red-300 mb-4">
+                            <i class="fas fa-exclamation-triangle"></i>
+                        </div>
+                        <h2 class="text-2xl font-bold text-gray-700 mb-4">Post no encontrado</h2>
+                        <p class="text-gray-500 mb-6">El post que buscas no existe o ha sido eliminado.</p>
+                        <a href="blog.html" class="gradient-bg text-white px-6 py-3 rounded-lg font-semibold inline-block hover:opacity-90 transition">
+                            Volver al blog
+                        </a>
+                    </div>
+                `;
+            }
+        }
+
+        loadPost();
+    </script>
+</body>
+</html>

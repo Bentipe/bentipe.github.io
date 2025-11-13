@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog - Miguel Nicolas Rodriguez</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .nav-link {
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .blog-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .blog-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-md">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <a href="/" class="text-2xl font-bold gradient-text">MNR</a>
+                <div class="hidden md:flex space-x-8">
+                    <a href="index.html#home" class="nav-link text-gray-700 hover:text-purple-600">Inicio</a>
+                    <a href="index.html#about" class="nav-link text-gray-700 hover:text-purple-600">Sobre mí</a>
+                    <a href="cv.html" class="nav-link text-gray-700 hover:text-purple-600">CV</a>
+                    <a href="blog.html" class="nav-link text-purple-600 font-semibold">Blog</a>
+                    <a href="index.html#contact" class="nav-link text-gray-700 hover:text-purple-600">Contacto</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Blog Header -->
+    <section class="pt-24 pb-12 px-6 gradient-bg text-white">
+        <div class="container mx-auto text-center">
+            <h1 class="text-5xl font-bold mb-4">Mi Blog</h1>
+            <p class="text-xl opacity-90">
+                Pensamientos, aprendizajes y experiencias sobre ciencia de datos
+            </p>
+        </div>
+    </section>
+
+    <!-- Blog Posts -->
+    <section class="py-16 px-6">
+        <div class="container mx-auto max-w-6xl">
+            <div id="blog-posts" class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Blog posts will be loaded here -->
+            </div>
+
+            <!-- Empty State -->
+            <div id="empty-state" class="text-center py-20">
+                <div class="text-6xl text-gray-300 mb-4">
+                    <i class="fas fa-edit"></i>
+                </div>
+                <h2 class="text-2xl font-bold text-gray-700 mb-4">No hay posts todavía</h2>
+                <p class="text-gray-500 mb-6">
+                    Los posts aparecerán aquí cuando agregues archivos markdown a la carpeta <code class="bg-gray-200 px-2 py-1 rounded">posts/</code>
+                </p>
+                <div class="max-w-2xl mx-auto text-left bg-gray-100 p-6 rounded-lg">
+                    <h3 class="font-bold mb-3">Cómo agregar un post:</h3>
+                    <ol class="list-decimal list-inside space-y-2 text-gray-700">
+                        <li>Crea un archivo .md en la carpeta <code class="bg-white px-2 py-1 rounded">posts/</code></li>
+                        <li>Agrega metadatos al inicio:
+                            <pre class="bg-white p-3 rounded mt-2 text-sm overflow-x-auto">---
+title: "Mi Primer Post"
+date: "2024-01-15"
+excerpt: "Una breve descripción del post"
+tags: ["data science", "python"]
+---</pre>
+                        </li>
+                        <li>Escribe tu contenido en markdown después de los metadatos</li>
+                        <li>Ejecuta <code class="bg-white px-2 py-1 rounded">node js/build-blog.js</code> para generar el índice</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-8 px-6">
+        <div class="container mx-auto text-center">
+            <p class="text-gray-400">
+                © 2024 Miguel Nicolas Rodriguez. Todos los derechos reservados.
+            </p>
+        </div>
+    </footer>
+
+    <script src="js/blog.js"></script>
+</body>
+</html>

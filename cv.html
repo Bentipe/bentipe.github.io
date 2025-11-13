@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CV - Miguel Nicolas Rodriguez</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .nav-link {
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-left: 40px;
+            margin-bottom: 30px;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: 4px solid white;
+            box-shadow: 0 0 0 4px #e5e7eb;
+        }
+
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            left: 9px;
+            top: 20px;
+            width: 2px;
+            height: calc(100% + 10px);
+            background: #e5e7eb;
+        }
+
+        .timeline-item:last-child::after {
+            display: none;
+        }
+
+        @media print {
+            .no-print {
+                display: none;
+            }
+            body {
+                background: white;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-md no-print">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <a href="/" class="text-2xl font-bold gradient-text">MNR</a>
+                <div class="hidden md:flex space-x-8">
+                    <a href="index.html#home" class="nav-link text-gray-700 hover:text-purple-600">Inicio</a>
+                    <a href="index.html#about" class="nav-link text-gray-700 hover:text-purple-600">Sobre mí</a>
+                    <a href="cv.html" class="nav-link text-purple-600 font-semibold">CV</a>
+                    <a href="blog.html" class="nav-link text-gray-700 hover:text-purple-600">Blog</a>
+                    <a href="index.html#contact" class="nav-link text-gray-700 hover:text-purple-600">Contacto</a>
+                </div>
+                <button onclick="window.print()" class="gradient-bg text-white px-4 py-2 rounded-lg hover:opacity-90 transition">
+                    <i class="fas fa-download mr-2"></i>Descargar PDF
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- CV Header -->
+    <section class="pt-32 pb-12 px-6">
+        <div class="container mx-auto max-w-5xl">
+            <div class="bg-white rounded-2xl shadow-xl p-8 md:p-12">
+                <div class="flex flex-col md:flex-row items-center md:items-start gap-8 mb-8">
+                    <img src="https://avatars1.githubusercontent.com/u/10152088?u=a292d5984c2bf5365b000f51c39cb2dc251968a1&v=4"
+                         alt="Miguel Nicolas Rodriguez"
+                         class="w-32 h-32 rounded-full border-4 border-purple-600">
+                    <div class="flex-1 text-center md:text-left">
+                        <h1 class="text-4xl md:text-5xl font-bold text-gray-900 mb-2">
+                            Miguel Nicolas Rodriguez Martinez
+                        </h1>
+                        <p class="text-xl text-purple-600 font-semibold mb-4">
+                            Ingeniero de Software | Digitalizador de fábricas y procesos
+                        </p>
+                        <p class="text-gray-600 mb-4">
+                            <i class="fas fa-map-marker-alt mr-2"></i>Bilbao y alrededores, España
+                        </p>
+                        <div class="flex flex-wrap justify-center md:justify-start gap-4 text-gray-600">
+                            <a href="mailto:miguel@miguelnicolas.space" class="flex items-center hover:text-purple-600">
+                                <i class="fas fa-envelope mr-2"></i>
+                                miguel@miguelnicolas.space
+                            </a>
+                            <a href="https://www.linkedin.com/in/miguel-nicolas-rodriguez/" target="_blank" class="flex items-center hover:text-purple-600">
+                                <i class="fab fa-linkedin mr-2"></i>
+                                LinkedIn
+                            </a>
+                            <a href="https://github.com/Bentipe" target="_blank" class="flex items-center hover:text-purple-600">
+                                <i class="fab fa-github mr-2"></i>
+                                GitHub
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Summary -->
+                <div class="mb-12 pb-12 border-b border-gray-200">
+                    <h2 class="text-2xl font-bold mb-4 gradient-text">
+                        <i class="fas fa-user mr-2"></i>Perfil Profesional
+                    </h2>
+                    <p class="text-gray-700 text-lg leading-relaxed">
+                        Ayudo a empresas industriales a digitalizar sus procesos sin perderse en la complejidad técnica.
+                        Después de 7 años implementando soluciones en fábricas, aprendí que el problema no es la tecnología,
+                        es cómo comunicarla a quien la necesita.
+                    </p>
+                    <p class="text-gray-700 text-lg leading-relaxed mt-4">
+                        <strong>Ingeniero de Software en Kaytek Digital Business</strong><br>
+                        Especializado en: Digitalización industrial, Industria 4.0
+                    </p>
+                </div>
+
+                <!-- Experience -->
+                <div class="mb-12 pb-12 border-b border-gray-200">
+                    <h2 class="text-2xl font-bold mb-6 gradient-text">
+                        <i class="fas fa-briefcase mr-2"></i>Experiencia Profesional
+                    </h2>
+                    <div class="space-y-6">
+                        <!-- Kaytek Digital Business -->
+                        <div class="timeline-item">
+                            <div class="bg-gray-50 p-6 rounded-lg">
+                                <div class="flex flex-col md:flex-row md:justify-between md:items-start mb-2">
+                                    <h3 class="text-xl font-bold text-gray-900">Ingeniero de Software</h3>
+                                    <span class="text-purple-600 font-semibold">Nov 2018 - Presente · 7 años 1 mes</span>
+                                </div>
+                                <p class="text-gray-600 font-semibold mb-3">
+                                    <i class="fas fa-building mr-2"></i>Kaytek Digital Business SL · Bilbao, España
+                                </p>
+                                <p class="text-gray-700">
+                                    Especializado en digitalización industrial e Industria 4.0. Implementación de soluciones
+                                    tecnológicas para la digitalización de procesos en fábricas, ayudando a empresas industriales
+                                    a adoptar tecnologías avanzadas sin perderse en la complejidad técnica.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Isetic -->
+                        <div class="timeline-item">
+                            <div class="bg-gray-50 p-6 rounded-lg">
+                                <div class="flex flex-col md:flex-row md:justify-between md:items-start mb-2">
+                                    <h3 class="text-xl font-bold text-gray-900">Data Scientist</h3>
+                                    <span class="text-purple-600 font-semibold">Mar 2018 - Oct 2018 · 8 meses</span>
+                                </div>
+                                <p class="text-gray-600 font-semibold mb-3">
+                                    <i class="fas fa-building mr-2"></i>Isetic · Bilbao, España
+                                </p>
+                                <ul class="text-gray-700 list-disc list-inside space-y-1">
+                                    <li>Análisis de datos con R y Python</li>
+                                    <li>Creación y definición de modelos predictivos</li>
+                                    <li>Creación de informes analíticos con R</li>
+                                    <li>Experimentación de algoritmos de machine learning</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Ve Interactive - Data Engineer -->
+                        <div class="timeline-item">
+                            <div class="bg-gray-50 p-6 rounded-lg">
+                                <div class="flex flex-col md:flex-row md:justify-between md:items-start mb-2">
+                                    <h3 class="text-xl font-bold text-gray-900">Data Engineer</h3>
+                                    <span class="text-purple-600 font-semibold">Abr 2016 - Mar 2018 · 2 años</span>
+                                </div>
+                                <p class="text-gray-600 font-semibold mb-3">
+                                    <i class="fas fa-building mr-2"></i>Ve Interactive · Bilbao, España
+                                </p>
+                                <ul class="text-gray-700 list-disc list-inside space-y-1">
+                                    <li>Creación de procesos ETL en SQL Server para análisis con Tableau</li>
+                                    <li>Ingesta, transformación y enriquecimiento de datos con Apache Nifi</li>
+                                    <li>Enriquecimiento con datos de geolocalización</li>
+                                    <li>Transformación a formatos ORC y Avro para Datalake</li>
+                                    <li>Explotación de datos con Hive y creación de cubos con Apache Kylin</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Ve Interactive - Tech Support -->
+                        <div class="timeline-item">
+                            <div class="bg-gray-50 p-6 rounded-lg">
+                                <div class="flex flex-col md:flex-row md:justify-between md:items-start mb-2">
+                                    <h3 class="text-xl font-bold text-gray-900">Tech Support Analyst</h3>
+                                    <span class="text-purple-600 font-semibold">Jun 2015 - Abr 2016 · 11 meses</span>
+                                </div>
+                                <p class="text-gray-600 font-semibold mb-3">
+                                    <i class="fas fa-building mr-2"></i>Ve Interactive · Bilbao, España
+                                </p>
+                                <ul class="text-gray-700 list-disc list-inside space-y-1">
+                                    <li>Configuración de aplicaciones empresariales</li>
+                                    <li>Soporte técnico a clientes internacionales</li>
+                                    <li>Mantenimiento y optimización de campañas</li>
+                                    <li>Desarrollo con JavaScript, CSS y HTML5</li>
+                                    <li>Atención al cliente en inglés con personal de oficinas internacionales</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Education -->
+                <div class="mb-12 pb-12 border-b border-gray-200">
+                    <h2 class="text-2xl font-bold mb-6 gradient-text">
+                        <i class="fas fa-graduation-cap mr-2"></i>Educación
+                    </h2>
+                    <div class="space-y-6">
+                        <!-- University of Wales -->
+                        <div class="timeline-item">
+                            <div class="bg-gray-50 p-6 rounded-lg">
+                                <div class="flex flex-col md:flex-row md:justify-between md:items-start mb-2">
+                                    <h3 class="text-xl font-bold text-gray-900">Bachelor of Science (B.S.) en Ingeniería Informática</h3>
+                                    <span class="text-purple-600 font-semibold">2015 - 2018</span>
+                                </div>
+                                <p class="text-gray-600 font-semibold mb-3">
+                                    <i class="fas fa-university mr-2"></i>University of Wales
+                                </p>
+                                <p class="text-gray-700">
+                                    Grado en Ingeniería Informática con enfoque en desarrollo de software,
+                                    análisis de datos y tecnologías de la información.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Centro San Luis -->
+                        <div class="timeline-item">
+                            <div class="bg-gray-50 p-6 rounded-lg">
+                                <div class="flex flex-col md:flex-row md:justify-between md:items-start mb-2">
+                                    <h3 class="text-xl font-bold text-gray-900">Desarrollo de Aplicaciones Web</h3>
+                                    <span class="text-purple-600 font-semibold">2013 - 2015</span>
+                                </div>
+                                <p class="text-gray-600 font-semibold mb-3">
+                                    <i class="fas fa-university mr-2"></i>Centro San Luis, Bilbao
+                                </p>
+                                <p class="text-gray-700">
+                                    Formación Profesional de Grado Superior en Desarrollo de Aplicaciones Web.
+                                    Programación informática y desarrollo de soluciones web.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Skills -->
+                <div class="mb-12 pb-12 border-b border-gray-200">
+                    <h2 class="text-2xl font-bold mb-6 gradient-text">
+                        <i class="fas fa-code mr-2"></i>Habilidades Técnicas
+                    </h2>
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <h3 class="font-bold text-lg mb-3 text-gray-900">Lenguajes de Programación</h3>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="bg-purple-100 text-purple-700 px-4 py-2 rounded-full text-sm font-semibold">Python</span>
+                                <span class="bg-purple-100 text-purple-700 px-4 py-2 rounded-full text-sm font-semibold">R</span>
+                                <span class="bg-purple-100 text-purple-700 px-4 py-2 rounded-full text-sm font-semibold">SQL</span>
+                                <span class="bg-purple-100 text-purple-700 px-4 py-2 rounded-full text-sm font-semibold">JavaScript</span>
+                                <span class="bg-purple-100 text-purple-700 px-4 py-2 rounded-full text-sm font-semibold">HTML5</span>
+                                <span class="bg-purple-100 text-purple-700 px-4 py-2 rounded-full text-sm font-semibold">CSS</span>
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-lg mb-3 text-gray-900">Big Data & Herramientas</h3>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="bg-blue-100 text-blue-700 px-4 py-2 rounded-full text-sm font-semibold">Apache Nifi</span>
+                                <span class="bg-blue-100 text-blue-700 px-4 py-2 rounded-full text-sm font-semibold">Apache Hive</span>
+                                <span class="bg-blue-100 text-blue-700 px-4 py-2 rounded-full text-sm font-semibold">Apache Kylin</span>
+                                <span class="bg-blue-100 text-blue-700 px-4 py-2 rounded-full text-sm font-semibold">SQL Server</span>
+                                <span class="bg-blue-100 text-blue-700 px-4 py-2 rounded-full text-sm font-semibold">Tableau</span>
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-lg mb-3 text-gray-900">Especialidades</h3>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="bg-green-100 text-green-700 px-4 py-2 rounded-full text-sm font-semibold">Digitalización Industrial</span>
+                                <span class="bg-green-100 text-green-700 px-4 py-2 rounded-full text-sm font-semibold">Industria 4.0</span>
+                                <span class="bg-green-100 text-green-700 px-4 py-2 rounded-full text-sm font-semibold">Data Science</span>
+                                <span class="bg-green-100 text-green-700 px-4 py-2 rounded-full text-sm font-semibold">ETL</span>
+                                <span class="bg-green-100 text-green-700 px-4 py-2 rounded-full text-sm font-semibold">Business Intelligence</span>
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-lg mb-3 text-gray-900">Machine Learning & Analytics</h3>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="bg-orange-100 text-orange-700 px-4 py-2 rounded-full text-sm font-semibold">Data Analysis</span>
+                                <span class="bg-orange-100 text-orange-700 px-4 py-2 rounded-full text-sm font-semibold">Machine Learning</span>
+                                <span class="bg-orange-100 text-orange-700 px-4 py-2 rounded-full text-sm font-semibold">Data Visualization</span>
+                                <span class="bg-orange-100 text-orange-700 px-4 py-2 rounded-full text-sm font-semibold">Modelos Predictivos</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Languages -->
+                <div class="mb-12">
+                    <h2 class="text-2xl font-bold mb-6 gradient-text">
+                        <i class="fas fa-language mr-2"></i>Idiomas
+                    </h2>
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div class="text-center p-6 bg-gray-50 rounded-lg">
+                            <div class="text-4xl mb-3">🇪🇸</div>
+                            <h3 class="font-bold text-lg mb-2">Español</h3>
+                            <p class="text-gray-600">Nativo</p>
+                        </div>
+                        <div class="text-center p-6 bg-gray-50 rounded-lg">
+                            <div class="text-4xl mb-3">🇬🇧</div>
+                            <h3 class="font-bold text-lg mb-2">Inglés</h3>
+                            <p class="text-gray-600">Profesional</p>
+                            <p class="text-sm text-gray-500 mt-1">Trabajo con equipos internacionales</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-8 px-6 no-print">
+        <div class="container mx-auto text-center">
+            <p class="text-gray-400">
+                © 2024 Miguel Nicolas Rodriguez. Todos los derechos reservados.
+            </p>
+        </div>
+    </footer>
+</body>
+</html>
